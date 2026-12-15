@@ -91,7 +91,7 @@ Runs [`scripts/run-tests`](scripts/run-tests), discovering and executing every `
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/leetcode-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="docs/assets/leetcode-light.svg">
-      <img src="docs/assets/leetcode-dark.svg" alt="LeetCode" width="140">
+      <img src="docs/assets/leetcode-dark.svg" alt="LeetCode" width="240">
     </picture>
   </a>
 </p>
