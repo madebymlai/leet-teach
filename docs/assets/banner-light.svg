@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" width="560" height="120" role="img" aria-label="leet-teach">
+  <title>leet-teach</title>
+  <g transform="translate(8, 20)">
+    <polygon points="21,12 12,12 2,34 12,56 21,56 11,34" fill="#1f2328"/>
+    <polygon points="37,12 44,12 33,56 26,56" fill="#059669"/>
+    <polygon points="49,12 58,12 68,34 58,56 49,56 59,34" fill="#1f2328"/>
+  </g>
+  <text x="96" y="72" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="54" font-weight="600" letter-spacing="-1.6" fill="#1f2328">leet-teach</text>
+  <text x="98" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" fill="#656d76" letter-spacing="0.1">LeetCode practice workspace with AI coaching</text>
+</svg>
