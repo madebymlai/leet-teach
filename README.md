@@ -85,3 +85,13 @@ make test
 ```
 
 Runs [`scripts/run-tests`](scripts/run-tests), discovering and executing every `scripts/*_test.sh` suite (including MCP template drift checks).
+
+<p align="center">
+  <a href="https://leetcode.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/leetcode-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="docs/assets/leetcode-light.svg">
+      <img src="docs/assets/leetcode-dark.svg" alt="LeetCode" width="140">
+    </picture>
+  </a>
+</p>
