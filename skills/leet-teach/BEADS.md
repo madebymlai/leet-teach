@@ -27,7 +27,7 @@ When `bd ready --json` returns candidates, select in this order:
 1. Overdue or due reviews (`mastery:learning`, `mastery:reviewing`, or `mastery:mastered` woken by `--defer`).
 2. `mastery:unseen` tasks belonging to currently open (unlocked) pattern epics. Once two or more patterns have active tasks, interleave across patterns so the learner must discriminate which pattern applies instead of solving a streak from one bucket.
 
-If no `unseen` tasks remain in an unlocked pattern epic and the pattern needs another problem before closing, create one new `task` under that epic with `bd create` and `bd set-state <id> mastery=unseen`. Maintain the curriculum graph as the learner approaches the end of seeded epics: add the next interview pattern epic or introduce stretch Hards that combine mastered patterns alongside interleaved Mediums and mock interviews.
+If no `unseen` tasks remain in an unlocked pattern epic and the pattern needs another problem before closing, create one new `task` under that epic with `bd create` and `bd set-state <id> mastery=unseen`. Do not create new pattern epics unless the user explicitly asks; once all seeded pattern epics are closed, focus on interleaved unseen Mediums, timed mock interviews, and stretch Hards that combine mastered patterns.
 
 ## Attempt logging and ZPD memories
 
