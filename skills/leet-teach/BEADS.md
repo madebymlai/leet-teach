@@ -1,6 +1,6 @@
 # Beads State Model
 
-In this workspace `.beads/` is the single persistent store for operational study state: curriculum progression, problem queue, spaced repetition, attempt history, and ZPD signals. Always run `bd prime` at session start (it injects all `bd remember` memories automatically) and `bd ready --json` to fetch due reviews and unlocked problems.
+In this workspace `.beads/` is the single persistent store for operational study state: curriculum progression, problem queue, spaced repetition, attempt history, and ZPD signals. Always run `bd prime --memories-only` at session start (it injects all `bd remember` memories without unrelated global `PRIME.md` handoff boilerplate) and `bd ready --json` to fetch due reviews and unlocked problems.
 
 ## Hierarchy and unlocking
 
@@ -33,4 +33,4 @@ If no `unseen` tasks remain in an unlocked pattern epic and the pattern needs an
 
 After every solve or review attempt, append one compact comment with `bd comment <id>` recording: date, duration, coaching level (independent / light / heavy), key defect caught, complexity accuracy, and rating.
 
-Record durable learner preferences, recurring ZPD signals, and short syntax recall targets with `bd remember "<insight>" --key <short-key>` so `bd prime` surfaces them automatically on every future session. Update an existing signal in place by reusing its `--key`, and remove resolved signals with `bd forget <key>`.
+Record durable learner preferences, recurring ZPD signals, and short syntax recall targets with `bd remember "<insight>" --key <short-key>` so `bd prime --memories-only` surfaces them automatically on every future session. Update an existing signal in place by reusing its `--key`, and remove resolved signals with `bd forget <key>`.
