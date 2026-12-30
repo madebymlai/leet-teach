@@ -1,0 +1,37 @@
+# leetgo configuration for leet-teach (https://github.com/j178/leetgo)
+language: en
+
+code:
+  lang: python
+  filename_template: '{{ .Id | padWithZero 4 }}{{ if .SlugIsMeaningful }}.{{ .Slug }}{{ end }}'
+  separate_description_file: true
+  modifiers:
+    - name: removeUselessComments
+  python3:
+    out_dir: python
+    executable: python3
+  go:
+    out_dir: go
+  cpp:
+    out_dir: cpp
+    cxx: g++
+    cxxflags: -O2 -std=c++17
+  rust:
+    out_dir: rust
+  java:
+    out_dir: java
+
+leetcode:
+  site: https://leetcode.com
+  credentials:
+    from:
+      - browser
+      - cookies
+    # Empty tries all installed browsers (Brave, Firefox, Chrome, etc.).
+    # Pin e.g. [firefox] if Chromium keyring decryption misbehaves on Linux.
+    browsers: []
+
+editor:
+  use: custom
+  command: leet-edit
+  args: "{{.CodeFile}} {{.DescriptionFile}}"

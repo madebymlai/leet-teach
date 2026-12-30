@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "leetcode": {
-      "type": "stdio",
-      "command": "~/.local/bin/leetcode-mcp"
-    }
-  }
-}

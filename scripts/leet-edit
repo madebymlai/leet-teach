@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# leet-edit — two-state blind Helix launcher for leetgo (`editor: custom`).
+# Outside tmux: runs `hx -c <blind-config> <files...>` directly.
+# Inside tmux: atomically respawns the tracked `@leet_edit_pane` if alive, or
+# opens a new right split and records its pane ID. No send-keys, no sleeps.
+set -euo pipefail
+
+if [ $# -lt 1 ]; then
+    echo "Usage: $(basename "$0") <file> [file...]" >&2
+    exit 1
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+CONFIG="$REPO_DIR/config/helix-blind.toml"
+PANE_OPTION="@leet_edit_pane"
+
+if command -v hx >/dev/null 2>&1; then
+    EDITOR_BIN="hx"
+elif command -v helix >/dev/null 2>&1; then
+    EDITOR_BIN="helix"
+else
+    echo "leet-edit: helix (hx) not found in PATH" >&2
+    exit 1
+fi
+
+if [ -z "${TMUX:-}" ]; then
+    exec "$EDITOR_BIN" -c "$CONFIG" "$@"
+fi
+
+session="$(tmux display-message -p '#{session_name}')"
+pane_id="$(tmux show-options -t "$session" -v "$PANE_OPTION" 2>/dev/null || true)"
+
+if [ -n "$pane_id" ] && tmux list-panes -t "$session" -F '#{pane_id}' 2>/dev/null | grep -qx "$pane_id"; then
+    tmux respawn-pane -k -t "$pane_id" -- "$EDITOR_BIN" -c "$CONFIG" "$@"
+else
+    new_id="$(tmux split-window -h -P -F '#{pane_id}' -- "$EDITOR_BIN" -c "$CONFIG" "$@")"
+    tmux set-option -t "$session" "$PANE_OPTION" "$new_id"
+fi
