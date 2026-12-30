@@ -1,6 +1,11 @@
 .beads/
 .agents/
 .claude/
+/python/
+/go/
+/cpp/
+/rust/
+/java/
 .venv/
 __pycache__/
 *.pyc
