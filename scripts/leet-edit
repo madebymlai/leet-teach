@@ -3,7 +3,9 @@
 # Outside tmux: runs `hx -c <blind-config> <files...>` directly.
 # Inside tmux: atomically respawns the tracked `@leet_edit_pane` if alive
 # anywhere in the caller's session, or splits the caller's pane and records the
-# new pane ID. Preserves caller $PWD; no send-keys, no sleeps.
+# new pane ID. Applies uniform grey borders + top active-pill pane headers
+# window-locally (matching interactive-subagents). Preserves caller $PWD;
+# no send-keys, no sleeps.
 set -euo pipefail
 
 if [ $# -lt 1 ]; then
@@ -15,6 +17,7 @@ SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 CONFIG="$REPO_DIR/config/helix-blind.toml"
 PANE_OPTION="@leet_edit_pane"
+BORDER_FORMAT='#{?pane_active,#[fg=colour232]#[bg=colour75]#[bold] #{@leet-label} #[default],#[fg=colour244] #{@leet-label} #[default]}'
 
 if command -v hx >/dev/null 2>&1; then
     EDITOR_BIN="hx"
@@ -29,6 +32,31 @@ if [ -z "${TMUX:-}" ]; then
     exec "$EDITOR_BIN" -c "$CONFIG" "$@"
 fi
 
+editor_label() {
+    local target="$1" parent base
+    base="$(basename "$target")"
+    parent="$(basename "$(dirname "$target")")"
+    if [ "$parent" != "." ] && [ "$parent" != "/" ]; then
+        printf 'Helix (%s)' "$parent"
+    else
+        printf 'Helix (%s)' "$base"
+    fi
+}
+
+style_window() {
+    local win="$1" caller="$2" editor="$3" label="$4"
+    if [ -n "$caller" ]; then
+        tmux set-option -p -t "$caller" @leet-label "Coach"
+    fi
+    tmux set-option -p -t "$editor" @leet-label "$label"
+    tmux set-option -w -t "$win" pane-border-status top
+    tmux set-option -w -t "$win" pane-border-style "fg=colour238"
+    tmux set-option -w -t "$win" pane-active-border-style "fg=colour238"
+    tmux set-option -w -t "$win" pane-border-indicators off
+    tmux set-option -w -t "$win" pane-border-lines single
+    tmux set-option -w -t "$win" pane-border-format "$BORDER_FORMAT"
+}
+
 caller_target=()
 if [ -n "${TMUX_PANE:-}" ]; then
     caller_target=(-t "$TMUX_PANE")
@@ -36,10 +64,15 @@ fi
 
 session="$(tmux display-message "${caller_target[@]}" -p '#{session_id}')"
 pane_id="$(tmux show-options -t "$session" -v "$PANE_OPTION" 2>/dev/null || true)"
+label="$(editor_label "$1")"
 
 if [ -n "$pane_id" ] && tmux list-panes -s -t "$session" -F '#{pane_id}' 2>/dev/null | grep -qx "$pane_id"; then
     tmux respawn-pane -k -c "$PWD" -t "$pane_id" -- "$EDITOR_BIN" -c "$CONFIG" "$@"
+    win="$(tmux display-message -t "$pane_id" -p '#{window_id}')"
+    style_window "$win" "${TMUX_PANE:-}" "$pane_id" "$label"
 else
     new_id="$(tmux split-window -h -c "$PWD" "${caller_target[@]}" -P -F '#{pane_id}' -- "$EDITOR_BIN" -c "$CONFIG" "$@")"
     tmux set-option -t "$session" "$PANE_OPTION" "$new_id"
+    win="$(tmux display-message -t "$new_id" -p '#{window_id}')"
+    style_window "$win" "${TMUX_PANE:-}" "$new_id" "$label"
 fi
