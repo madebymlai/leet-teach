@@ -131,6 +131,51 @@ setup_beads() {
     ok "beads workspace ready in $PROJ_DIR/.beads"
 }
 
+seed_curriculum() {
+    info "Checking beads curriculum graph..."
+    if ! command -v bd >/dev/null 2>&1; then
+        err "bd (beads) not found in PATH"
+        return 1
+    fi
+    local existing
+    existing="$(cd "$PROJ_DIR" && bd list --type=epic --status=all --json)" || return 1
+    if printf '%s' "$existing" | grep -q '"id"'; then
+        info "curriculum epics already present, skipping seed"
+        return 0
+    fi
+
+    # Base 15-pattern interview DAG: "title|prereq_key" (prereq_key empty for root).
+    local -A ids=()
+    local -a specs=(
+        "hash|Arrays & Hashing|"
+        "tp|Two Pointers|hash"
+        "stack|Stack|hash"
+        "sw|Sliding Window|tp"
+        "bs|Binary Search|tp"
+        "ll|Linked List|tp"
+        "intervals|Intervals|tp"
+        "greedy|Greedy|tp"
+        "trees|Trees|ll"
+        "heap|Heap / Priority Queue|trees"
+        "backtrack|Backtracking|trees"
+        "tries|Tries|trees"
+        "graphs|Graphs|trees"
+        "dp|Dynamic Programming|trees"
+        "dp2|2-D DP|dp"
+    )
+    local spec key title prereq id
+    for spec in "${specs[@]}"; do
+        IFS='|' read -r key title prereq <<< "$spec"
+        if [ -n "$prereq" ]; then
+            id="$(cd "$PROJ_DIR" && bd create "$title" -t epic --deps "blocked-by:${ids[$prereq]}" --silent)" || return 1
+        else
+            id="$(cd "$PROJ_DIR" && bd create "$title" -t epic --silent)" || return 1
+        fi
+        ids[$key]="$id"
+    done
+    ok "seeded 15 base curriculum epics"
+}
+
 link_skill() {
     info "Linking project-local leet-teach skill..."
     mkdir -p "$PROJ_DIR/.agents/skills" "$PROJ_DIR/.claude/skills" || return 1
@@ -152,6 +197,7 @@ SETUP_STEPS=(
     "leet-edit:install_leet_edit"
     "tmux-config:configure_tmux"
     "beads:setup_beads"
+    "curriculum:seed_curriculum"
     "skill:link_skill"
     "workspace:setup_workspace_dirs"
 )
