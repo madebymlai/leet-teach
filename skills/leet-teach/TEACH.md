@@ -1,6 +1,6 @@
-# Teaching Gaps and Reference Knowledge Base
+# Teaching Gaps and Knowledge Base (`kb/`)
 
-Reach this branch when coaching hits a genuine knowledge gap (unseen algorithmic concept, recurring misconception, or unfamiliar Python syntax/stdlib) or when a pattern or concept has been earned and belongs in `reference/`.
+Reach this branch when coaching hits a genuine knowledge gap (unseen algorithmic concept, recurring misconception, or unfamiliar Python syntax/stdlib) or when a pattern or concept has been earned and belongs in `kb/`.
 
 ## Pedagogy: knowledge vs skills
 
@@ -8,11 +8,11 @@ Separate knowledge acquisition from skill building. For acquiring new knowledge 
 
 Default to terminal-native teaching in chat plus short Python checks. Create an HTML visualization only if the learner explicitly asks for one on a visual-heavy structure (such as trees, graphs, or 2D DP). Only cite external URLs you have actually opened in the current session. Avoid em dashes in reference text; use plain hyphens.
 
-## Cohesive `reference/` knowledge base
+## Cohesive `kb/` knowledge base
 
-`reference/` holds two declared categories, both closed during active solves and mocks, and both growing strictly from demonstrated understanding (evidence, not coverage):
+`kb/` holds two declared categories, openable in the same Helix tmux pane via `leet-edit kb/concepts.md kb/patterns.py`. Keep both closed during active solves and mocks, and grow them strictly from demonstrated understanding (evidence, not coverage):
 
-### 1. `reference/concepts.md` (the "why", exam and interview theory)
+### 1. `kb/concepts.md` (the "why", exam and interview theory)
 
 Explains *why* an idea, bound, or invariant holds so the learner can defend it on an exam or interview. Every entry follows this exact template:
 
@@ -23,9 +23,9 @@ Explains *why* an idea, bound, or invariant holds so the learner can defend it o
 
 Keep entries positive and explanatory; revise an entry in place when understanding deepens.
 
-### 2. `reference/patterns.py` (executable generic Python pattern library)
+### 2. `kb/patterns.py` (executable generic Python pattern library)
 
-Holds clean, generic, valid Python functions (validated with `python3 -m py_compile reference/patterns.py`) organized into clear `# === <Pattern Name> ===` sections. Write each pattern as if reading it for the first time:
+Holds clean, generic, valid Python functions (validated with `python3 -m py_compile kb/patterns.py`) organized into clear `# === <Pattern Name> ===` sections. Write each pattern as if reading it for the first time:
 
 - Opening docstring of 3 to 4 lines capturing the *idea* in plain language: when the pattern fits (problem signal) and what invariant makes it work.
 - Clean idiomatic Python using real stdlib syntax (teaching both structure and syntax together in context).

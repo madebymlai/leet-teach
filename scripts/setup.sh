@@ -142,7 +142,7 @@ link_skill() {
 }
 
 setup_workspace_dirs() {
-    mkdir -p "$PROJ_DIR/reference" || return 1
+    mkdir -p "$PROJ_DIR/kb" || return 1
     ok "workspace directories ready"
 }
 

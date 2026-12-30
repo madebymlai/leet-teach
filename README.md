@@ -9,7 +9,7 @@
 
 ## Introduction
 
-`leet-teach` is a terminal-first LeetCode DSA coaching workspace built on **`leetgo`**, **blind Helix** (interview-realistic editing with no LSP or autocomplete), **`bd` (beads)** for curriculum and spaced-repetition state, a concise `reference/` knowledge base, and a tailored AI coaching skill ([`skills/leet-teach/`](skills/leet-teach/)).
+`leet-teach` is a terminal-first LeetCode DSA coaching workspace built on **`leetgo`**, **blind Helix** (interview-realistic editing with no LSP or autocomplete), **`bd` (beads)** for curriculum and spaced-repetition state, a concise `kb/` knowledge base, and a tailored AI coaching skill ([`skills/leet-teach/`](skills/leet-teach/)).
 
 The previous `leetcode-cli` + MCP + HTML lessons implementation is preserved on the `legacy` branch.
 
@@ -20,7 +20,7 @@ The previous `leetcode-cli` + MCP + HTML lessons implementation is preserved on 
 | **`leetgo`** | Problem scaffolding (`solution.py`, `question.md`, `testcases.txt`), browser cookie auth, local tests (`-L`), and submission |
 | **Blind Helix (`config/helix-blind.toml`)** | Isolated interview editor via `scripts/leet-edit`: syntax highlighting, `solution.py` + `question.md` tabs, auto-save on focus loss, no LSP/autocomplete |
 | **`bd` (`.beads/`)** | Stealth local state store for pattern epics, dependency unlocking, spaced repetition (`--defer`), attempt comments, and ZPD memories (`bd remember`) |
-| **`reference/`** | Cohesive knowledge base: [`concepts.md`](reference/concepts.md) (*why* explanations) and [`patterns.py`](reference/patterns.py) (generic Python patterns with idea preambles and concise inline comments) |
+| **`kb/`** | Cohesive knowledge base: [`concepts.md`](kb/concepts.md) (*why* explanations) and [`patterns.py`](kb/patterns.py) (generic Python patterns with idea preambles and concise inline comments) |
 | **`leet-teach` skill** | Tailored DSA coach (`SKILL.md` + `BEADS.md`, `TEACH.md`, `MOCK.md`): plan gate, progressive disclosure coaching, mandatory manual dry-run, interleaving and active-recall reviews, and mock interviews |
 
 ## Quick start
@@ -39,6 +39,9 @@ leetgo pick two-sum
 leetgo test last -L
 leetgo submit last
 
+# Open your knowledge base in the same blind Helix pane (2 tabs)
+leet-edit kb/concepts.md kb/patterns.py
+
 # Check due spaced-repetition reviews and unlocked problems
 bd ready
 ```
@@ -51,7 +54,7 @@ bd ready
 | [`config/helix-blind.toml`](config/helix-blind.toml) | Isolated blind Helix config (no LSP/autocomplete, `bufferline`, `auto-save.focus-lost`) |
 | [`scripts/`](scripts/) | `setup.sh`, two-state tmux launcher `leet-edit`, tmux config helper, and `*_test.sh` suites |
 | [`skills/leet-teach/`](skills/leet-teach/) | Tailored coaching skill (`SKILL.md`, `BEADS.md`, `TEACH.md`, `MOCK.md`) |
-| [`reference/`](reference/) | Cohesive DSA knowledge base (`concepts.md`, `patterns.py`) |
+| [`kb/`](kb/) | Cohesive DSA knowledge base (`concepts.md`, `patterns.py`) |
 | [`MISSION.md`](MISSION.md), [`AGENTS.md`](AGENTS.md) | Learning mission and workspace conventions |
 
 ## Verification
