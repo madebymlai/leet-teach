@@ -144,7 +144,7 @@ seed_curriculum() {
         return 0
     fi
 
-    # Base 15-pattern interview DAG: "title|prereq_key" (prereq_key empty for root).
+    # Base 16-pattern interview DAG: "key|title|prereq_keys" (comma-separated, empty for root).
     local -A ids=()
     local -a specs=(
         "hash|Arrays & Hashing|"
@@ -162,18 +162,25 @@ seed_curriculum() {
         "graphs|Graphs|trees"
         "dp|Dynamic Programming|trees"
         "dp2|2-D DP|dp"
+        "dsd|Data Structure Design|ll,heap"
     )
-    local spec key title prereq id
+    local spec key title prereqs p deps id
     for spec in "${specs[@]}"; do
-        IFS='|' read -r key title prereq <<< "$spec"
-        if [ -n "$prereq" ]; then
-            id="$(cd "$PROJ_DIR" && bd create "$title" -t epic --deps "blocked-by:${ids[$prereq]}" --silent)" || return 1
+        IFS='|' read -r key title prereqs <<< "$spec"
+        deps=""
+        if [ -n "$prereqs" ]; then
+            local -a plist=()
+            IFS=',' read -ra plist <<< "$prereqs"
+            for p in "${plist[@]}"; do
+                deps+="${deps:+,}blocked-by:${ids[$p]}"
+            done
+            id="$(cd "$PROJ_DIR" && bd create "$title" -t epic --deps "$deps" --silent)" || return 1
         else
             id="$(cd "$PROJ_DIR" && bd create "$title" -t epic --silent)" || return 1
         fi
         ids[$key]="$id"
     done
-    ok "seeded 15 base curriculum epics"
+    ok "seeded 16 base curriculum epics"
 }
 
 link_skill() {
