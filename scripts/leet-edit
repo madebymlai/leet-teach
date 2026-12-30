@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # leet-edit — two-state blind Helix launcher for leetgo (`editor: custom`).
 # Outside tmux: runs `hx -c <blind-config> <files...>` directly.
-# Inside tmux: atomically respawns the tracked `@leet_edit_pane` if alive, or
-# opens a new right split and records its pane ID. No send-keys, no sleeps.
+# Inside tmux: atomically respawns the tracked `@leet_edit_pane` if alive
+# anywhere in the caller's session, or splits the caller's pane and records the
+# new pane ID. Preserves caller $PWD; no send-keys, no sleeps.
 set -euo pipefail
 
 if [ $# -lt 1 ]; then
@@ -28,12 +29,17 @@ if [ -z "${TMUX:-}" ]; then
     exec "$EDITOR_BIN" -c "$CONFIG" "$@"
 fi
 
-session="$(tmux display-message -p '#{session_name}')"
+caller_target=()
+if [ -n "${TMUX_PANE:-}" ]; then
+    caller_target=(-t "$TMUX_PANE")
+fi
+
+session="$(tmux display-message "${caller_target[@]}" -p '#{session_id}')"
 pane_id="$(tmux show-options -t "$session" -v "$PANE_OPTION" 2>/dev/null || true)"
 
-if [ -n "$pane_id" ] && tmux list-panes -t "$session" -F '#{pane_id}' 2>/dev/null | grep -qx "$pane_id"; then
-    tmux respawn-pane -k -t "$pane_id" -- "$EDITOR_BIN" -c "$CONFIG" "$@"
+if [ -n "$pane_id" ] && tmux list-panes -s -t "$session" -F '#{pane_id}' 2>/dev/null | grep -qx "$pane_id"; then
+    tmux respawn-pane -k -c "$PWD" -t "$pane_id" -- "$EDITOR_BIN" -c "$CONFIG" "$@"
 else
-    new_id="$(tmux split-window -h -P -F '#{pane_id}' -- "$EDITOR_BIN" -c "$CONFIG" "$@")"
+    new_id="$(tmux split-window -h -c "$PWD" "${caller_target[@]}" -P -F '#{pane_id}' -- "$EDITOR_BIN" -c "$CONFIG" "$@")"
     tmux set-option -t "$session" "$PANE_OPTION" "$new_id"
 fi

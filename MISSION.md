@@ -11,8 +11,8 @@ Walk into a technical-interview coding round and not freeze: read a medium-diffi
 - Re-derive a previously solved problem after a spacing gap, from understanding rather than memory of the old code
 
 ## Constraints
-- Terminal-first workflow: helix, leetcode-cli, and the MCP server; no browser IDE
-- The AI coaches with progressive hints and syntax discovery; the learner writes every line
+- Terminal-first workflow: leetgo, blind Helix, and bd; no browser IDE
+- The AI coaches with progressive disclosure and syntax discovery; the learner writes every line
 - Build pattern understanding, not memorised solutions
 - One new pattern at a time, kept inside the zone of proximal development
 

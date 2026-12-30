@@ -30,8 +30,8 @@ check_helix() {
         return 0
     fi
     if command -v helix >/dev/null 2>&1; then
-        mkdir -p "$HOME/.local/bin"
-        ln -sf "$(command -v helix)" "$HOME/.local/bin/hx"
+        mkdir -p "$HOME/.local/bin" || return 1
+        ln -sf "$(command -v helix)" "$HOME/.local/bin/hx" || return 1
         ok "symlinked $HOME/.local/bin/hx -> $(command -v helix)"
         return 0
     fi
@@ -47,21 +47,21 @@ install_leetgo() {
             return 1
         fi
         info "Installing leetgo via go install..."
-        go install github.com/j178/leetgo@latest
+        go install github.com/j178/leetgo@latest || return 1
     fi
     local bin
-    bin="$(command -v leetgo)"
-    mkdir -p "$HOME/.local/bin"
+    bin="$(command -v leetgo)" || { err "leetgo not found in PATH after install"; return 1; }
+    mkdir -p "$HOME/.local/bin" || return 1
     if [ "$bin" != "$HOME/.local/bin/leetgo" ]; then
-        ln -sf "$bin" "$HOME/.local/bin/leetgo"
+        ln -sf "$bin" "$HOME/.local/bin/leetgo" || return 1
     fi
     ok "leetgo ready: $HOME/.local/bin/leetgo"
 }
 
 install_leet_edit() {
     info "Installing leet-edit launcher..."
-    mkdir -p "$HOME/.local/bin"
-    ln -sf "$PROJ_DIR/scripts/leet-edit" "$HOME/.local/bin/leet-edit"
+    mkdir -p "$HOME/.local/bin" || return 1
+    ln -sf "$PROJ_DIR/scripts/leet-edit" "$HOME/.local/bin/leet-edit" || return 1
     ok "leet-edit symlinked to $HOME/.local/bin/leet-edit"
 }
 
@@ -124,25 +124,25 @@ setup_beads() {
         return 1
     fi
     if command -v setup-bd >/dev/null 2>&1; then
-        setup-bd init "$PROJ_DIR"
+        setup-bd init "$PROJ_DIR" || return 1
     else
-        (cd "$PROJ_DIR" && bd init --init-if-missing --quiet --stealth --skip-hooks --skip-agents --non-interactive)
+        (cd "$PROJ_DIR" && bd init --init-if-missing --quiet --stealth --skip-hooks --skip-agents --non-interactive) || return 1
     fi
     ok "beads workspace ready in $PROJ_DIR/.beads"
 }
 
 link_skill() {
     info "Linking project-local leet-teach skill..."
-    mkdir -p "$PROJ_DIR/.agents/skills" "$PROJ_DIR/.claude/skills"
-    rm -rf "$PROJ_DIR/.agents/skills/teach" "$PROJ_DIR/.claude/skills/teach"
-    rm -rf "$PROJ_DIR/.agents/skills/leet-teach" "$PROJ_DIR/.claude/skills/leet-teach"
-    ln -s "../../skills/leet-teach" "$PROJ_DIR/.agents/skills/leet-teach"
-    ln -s "../../skills/leet-teach" "$PROJ_DIR/.claude/skills/leet-teach"
+    mkdir -p "$PROJ_DIR/.agents/skills" "$PROJ_DIR/.claude/skills" || return 1
+    rm -rf "$PROJ_DIR/.agents/skills/teach" "$PROJ_DIR/.claude/skills/teach" || return 1
+    rm -rf "$PROJ_DIR/.agents/skills/leet-teach" "$PROJ_DIR/.claude/skills/leet-teach" || return 1
+    ln -s "../../skills/leet-teach" "$PROJ_DIR/.agents/skills/leet-teach" || return 1
+    ln -s "../../skills/leet-teach" "$PROJ_DIR/.claude/skills/leet-teach" || return 1
     ok "skill linked for .agents/ and .claude/"
 }
 
 setup_workspace_dirs() {
-    mkdir -p "$PROJ_DIR"/{lessons,lessons/python-syntax,reference,assets}
+    mkdir -p "$PROJ_DIR/reference" || return 1
     ok "workspace directories ready"
 }
 

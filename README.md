@@ -9,9 +9,9 @@
 
 ## Introduction
 
-`leet-teach` is a terminal-first LeetCode DSA coaching workspace built on **`leetgo`**, **blind Helix** (interview-realistic editing with no LSP or autocomplete), **`bd` (beads)** for curriculum and spaced-repetition state, and a tailored AI coaching skill ([`skills/leet-teach/`](skills/leet-teach/)).
+`leet-teach` is a terminal-first LeetCode DSA coaching workspace built on **`leetgo`**, **blind Helix** (interview-realistic editing with no LSP or autocomplete), **`bd` (beads)** for curriculum and spaced-repetition state, a concise `reference/` knowledge base, and a tailored AI coaching skill ([`skills/leet-teach/`](skills/leet-teach/)).
 
-The previous `leetcode-cli` + MCP implementation is preserved on the `legacy` branch.
+The previous `leetcode-cli` + MCP + HTML lessons implementation is preserved on the `legacy` branch.
 
 ## Components
 
@@ -20,7 +20,8 @@ The previous `leetcode-cli` + MCP implementation is preserved on the `legacy` br
 | **`leetgo`** | Problem scaffolding (`solution.py`, `question.md`, `testcases.txt`), browser cookie auth, local tests (`-L`), and submission |
 | **Blind Helix (`config/helix-blind.toml`)** | Isolated interview editor via `scripts/leet-edit`: syntax highlighting, `solution.py` + `question.md` tabs, auto-save on focus loss, no LSP/autocomplete |
 | **`bd` (`.beads/`)** | Stealth local state store for pattern epics, dependency unlocking, spaced repetition (`--defer`), attempt comments, and ZPD memories (`bd remember`) |
-| **`leet-teach` skill** | Tailored DSA coach (`SKILL.md` + disclosed `BEADS.md`, `LESSON.md`, `MOCK.md`): plan gate, Socratic coaching, mandatory manual dry-run, active-recall reviews, HTML lessons, and mock interviews |
+| **`reference/`** | Cohesive knowledge base: [`concepts.md`](reference/concepts.md) (*why* explanations) and [`patterns.py`](reference/patterns.py) (generic Python patterns with idea preambles and concise inline comments) |
+| **`leet-teach` skill** | Tailored DSA coach (`SKILL.md` + `BEADS.md`, `TEACH.md`, `MOCK.md`): plan gate, progressive disclosure coaching, mandatory manual dry-run, interleaving and active-recall reviews, and mock interviews |
 
 ## Quick start
 
@@ -48,10 +49,10 @@ bd ready
 | :--- | :--- |
 | [`leetgo.yaml`](leetgo.yaml) | `leetgo` workspace configuration (`python3`, browser cookies, `leet-edit` launcher) |
 | [`config/helix-blind.toml`](config/helix-blind.toml) | Isolated blind Helix config (no LSP/autocomplete, `bufferline`, `auto-save.focus-lost`) |
-| [`scripts/`](scripts/) | `setup.sh`, two-state tmux launcher `leet-edit`, config helper, and `*_test.sh` suites |
-| [`skills/leet-teach/`](skills/leet-teach/) | Tailored coaching skill (`SKILL.md`, `BEADS.md`, `LESSON.md`, `MOCK.md`) |
-| [`lessons/`](lessons/), [`reference/`](reference/), [`assets/`](assets/) | Interactive HTML lessons, syntax cheat sheets, and shared CSS/components |
-| [`MISSION.md`](MISSION.md), [`GLOSSARY.md`](GLOSSARY.md), [`AGENTS.md`](AGENTS.md) | Learning mission, mastered term glossary, and workspace conventions |
+| [`scripts/`](scripts/) | `setup.sh`, two-state tmux launcher `leet-edit`, tmux config helper, and `*_test.sh` suites |
+| [`skills/leet-teach/`](skills/leet-teach/) | Tailored coaching skill (`SKILL.md`, `BEADS.md`, `TEACH.md`, `MOCK.md`) |
+| [`reference/`](reference/) | Cohesive DSA knowledge base (`concepts.md`, `patterns.py`) |
+| [`MISSION.md`](MISSION.md), [`AGENTS.md`](AGENTS.md) | Learning mission and workspace conventions |
 
 ## Verification
 

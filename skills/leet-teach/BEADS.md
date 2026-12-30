@@ -8,11 +8,11 @@ Each DSA pattern is an `epic` (for example `Arrays & Hashing`, `Two Pointers`, `
 
 Each problem is a `task` with `--parent <pattern-epic-id>` and metadata fields `slug`, `difficulty`, and `interval` (days as integer). Never attach cross-pattern `blocked-by` dependencies to individual problem tasks; only pattern epics block later pattern epics, so deferred spaced-repetition reviews never stall curriculum unlocking.
 
-Close a pattern epic with `bd close <epic-id>` once the learner brings 2 to 3 core problems in that pattern to `reviewing` or `mastered`, unlocking the next pattern epic in `bd ready`.
+Close a pattern epic with `bd close --force <epic-id>` once the learner brings 2 to 3 core problems in that pattern to `reviewing` or `mastered`. Using `--force` closes the epic and unlocks the next pattern epic in `bd ready` while keeping open deferred child problem tasks alive for spaced repetition.
 
 ## Mastery state machine and spaced repetition
 
-Track mastery on every problem task with `bd set-state <id> mastery=<state> --reason "<brief reason>"` and schedule the next review with `bd update <id> --defer +<N>d --set-metadata interval=<N>`.
+Track mastery on every problem task with `bd set-state <id> mastery=<state> --reason "<brief reason>"` and schedule the next review with `bd update <id> --defer +<N>d --set-metadata interval=<N>`. Advance mastery only on demonstrated evidence, never on mere exposure.
 
 - `unseen` (initial): no defer date; eligible in `bd ready` as soon as its parent pattern is unlocked.
 - `learning`: solved with heavy coaching, hints, or failed a review. Set `--defer +1d` and `interval=1`.
@@ -25,12 +25,12 @@ Any failed recall or heavy coaching during a review resets state to `mastery=lea
 
 When `bd ready --json` returns candidates, select in this order:
 1. Overdue or due reviews (`mastery:learning`, `mastery:reviewing`, or `mastery:mastered` woken by `--defer`).
-2. `mastery:unseen` tasks belonging to currently open (unlocked) pattern epics.
+2. `mastery:unseen` tasks belonging to currently open (unlocked) pattern epics. Once two or more patterns have active tasks, interleave across patterns so the learner must discriminate which pattern applies instead of solving a streak from one bucket.
 
 If no `unseen` tasks remain in an unlocked pattern epic and the pattern needs another problem before closing, create one new `task` under that epic with `bd create` and `bd set-state <id> mastery=unseen`.
 
 ## Attempt logging and ZPD memories
 
-After every solve or review attempt, append one compact comment with `bd comment <id>` recording: date, duration, coaching level (independent / light / heavy), key defect or bug caught, complexity accuracy, and rating.
+After every solve or review attempt, append one compact comment with `bd comment <id>` recording: date, duration, coaching level (independent / light / heavy), key defect caught, complexity accuracy, and rating.
 
-Record durable learner preferences and recurring ZPD signals with `bd remember "<insight>" --key <short-key>` so `bd prime` surfaces them automatically on every future session. Update an existing signal in place by reusing its `--key`, and remove resolved signals with `bd forget <key>`.
+Record durable learner preferences, recurring ZPD signals, and short syntax recall targets with `bd remember "<insight>" --key <short-key>` so `bd prime` surfaces them automatically on every future session. Update an existing signal in place by reusing its `--key`, and remove resolved signals with `bd forget <key>`.
